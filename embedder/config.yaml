@@ -1,0 +1,3 @@
+# Relative paths are resolved from the repository root.
+csv_path: data/raw/Beauty_and_Personal_Care.csv
+cache_path: data/cache/Beauty_and_Personal_Care.pt
