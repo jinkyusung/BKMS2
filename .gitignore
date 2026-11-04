@@ -1,4 +1,4 @@
-/data/raw/
+/data/
 /tests/
 __pycache__/
 *.py[cod]
