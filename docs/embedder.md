@@ -1,5 +1,104 @@
 # Embedder
 
+## Training and validation
+
+Manage all data paths, model settings, training options, evaluation memory, and
+logging in `embedder/config.yaml`. Train from the repository root:
+
+```bash
+conda run --no-capture-output -n BKMS2 python -m embedder.trainer
+```
+
+Direct execution with `python embedder/trainer.py` also works. The only trainer
+CLI option is `--config path/to/config.yaml`, which selects a different complete
+configuration. Every setting must be present in YAML; missing or unknown keys,
+invalid types, and out-of-range values are rejected before training.
+
+For example, edit these entries in the configuration file:
+
+```yaml
+epochs: 1000
+batch_size: 4096
+hidden_dim: 256
+num_heads: 2
+lr: 0.001
+embedding_reg_weight: 1.0e-6
+patience: 10
+min_delta: 0.0
+device: auto
+```
+
+`device: auto` uses CUDA when available and otherwise CPU; select `cpu` or
+`cuda:0` explicitly when needed. Model keys include `max_len`, `hidden_dim`,
+`num_blocks`, `num_heads`, and `dropout`. Set `num_workers` for data loading,
+`grad_clip` for gradient clipping (default `1.0`, `0` disables it), and
+`log_every` for training step logs (default `100`, `0` disables them).
+The CSV is converted only if the tensor cache is missing.
+
+Early stopping monitors validation **NDCG@10**. By default, training stops after
+**10 consecutive validation epochs without improvement** (`patience: 10`), up to
+the maximum `epochs`. Set `patience: 0` to disable early stopping.
+`min_delta` sets the minimum absolute increase required to reset patience
+(default `0.0`); the score must exceed the last significant improvement by
+strictly more than this amount. Smaller gains can accumulate toward that
+threshold. The best model and item embeddings still track the highest observed
+NDCG@10, including smaller gains. The stopping epoch and reason are logged, and
+`history.json` includes every completed epoch, including the final one.
+
+Every epoch writes training loss and validation **Recall@k, NDCG@k, HR@k** for
+**k = 10, 20, 50, 100** to `train.log` in the output directory. Normal training
+and data-loading messages go to this file instead of the console. Log entries
+include timestamps and severity levels; runtime exceptions include tracebacks.
+Follow progress with `tail -f checkpoints/sasrec/train.log`.
+Validation holds out the penultimate interaction per
+eligible user and ranks it against the entire training item catalog using raw
+inner products. Padding, items absent from training, and all previously seen
+items are excluded, including history truncated from the model input. A
+held-out target that also appears in the history remains eligible. Ties favor
+the smaller item ID. Cold validation targets and users with fewer than four
+interactions are excluded and their counts are logged. Test targets are not
+used for training or model selection.
+
+Each user has one validation target. For its one-based rank `r`, Recall@k and
+HR@k are both `1` when `r <= k`, otherwise `0`; NDCG@k is `1 / log2(r + 1)`
+when `r <= k`, otherwise `0`. Metrics average equally over eligible users.
+Small catalogs use the same definitions even when `k` exceeds the catalog size.
+Evaluation scores items in chunks (`item_chunk_size: 4096`) to bound memory;
+it does not sample evaluation negatives.
+
+Outputs go to `checkpoints/sasrec/` by default; override with
+`output_dir` in YAML. Relative paths resolve from the repository root.
+The directory contains:
+
+- `train.log`: resolved configuration, data-loading messages, training progress,
+  validation metrics, saved model details, and runtime errors.
+- `best.pt`: model weights, model configuration, regularization coefficient, item mapping, catalog mask,
+  epoch, and validation metrics for the highest validation NDCG@10.
+- `item_embeddings.pt`: item vectors from that same best epoch, their item IDs,
+  original string IDs, and training catalog mask. Row `j` corresponds to
+  `item_ids[j]` and `item_mapping[j]`; padding is excluded. Filter by
+  `catalog_mask` to select trained catalog items.
+- `history.json`: total training loss, InfoNCE loss, weighted embedding
+  regularization loss, and all validation metrics for each epoch.
+
+An existing output directory is reused and its artifacts, including `train.log`,
+are overwritten on each run.
+Load the selected model and embeddings with:
+
+```python
+import torch
+
+from embedder.model import SASRec
+
+checkpoint = torch.load("checkpoints/sasrec/best.pt", map_location="cpu", weights_only=True)
+model = SASRec(**checkpoint["model_config"])
+model.load_state_dict(checkpoint["model_state_dict"])
+model.eval()
+
+items = torch.load("checkpoints/sasrec/item_embeddings.pt", weights_only=True)
+trained_vectors = items["embeddings"][items["catalog_mask"]]
+```
+
 ## Model
 
 `embedder.model.SASRec` uses shared item embeddings, learned positional
@@ -14,6 +113,7 @@ LayerNorm, dropout, and a position-wise feed-forward network. Defaults are
 | `score_candidates(input_ids, candidate_ids, padding_mask=None)` | Raw inner-product scores `[B, C]` for shared `[C]` or per-history `[B, C]` candidate IDs. |
 | `get_item_embeddings(item_ids=None)` | Selected item embeddings, or all embeddings for IDs `1` through `num_items`. |
 | `compute_loss(input_ids, targets, negative_ids, loss_mask, padding_mask=None)` | Mean InfoNCE loss over valid training positions. |
+| `embedding_regularization_loss(catalog_mask=None)` | Half the sum of squared item weights; padding is excluded and an optional training catalog mask selects eligible items. |
 
 For example, one training step on CPU is:
 
@@ -32,13 +132,15 @@ optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
 batch = next(iter(loaders["train"]))
 model.train()
 optimizer.zero_grad()
-loss = model.compute_loss(
+info_nce_loss = model.compute_loss(
     input_ids=batch["input_ids"],
     targets=batch["targets"],
     negative_ids=batch["negative_ids"],
     loss_mask=batch["loss_mask"],
     padding_mask=batch["padding_mask"],
 )
+embedding_reg_loss = model.embedding_regularization_loss(loaders["train"].dataset.catalog_mask)
+loss = info_nce_loss + 1e-6 * embedding_reg_loss
 loss.backward()
 optimizer.step()
 ```
@@ -52,8 +154,8 @@ by the caller.
 
 ## Loss Function
 
-The SASRec model is trained with InfoNCE loss at a fixed temperature of
-$\tau = 1$. At each valid sequence position, the model compares one positive
+The trainer combines InfoNCE loss at a fixed temperature of $\tau = 1$ with
+item embedding L2 regularization. At each valid sequence position, the model compares one positive
 item (the next observed item) against $N$ negative items supplied by the
 DataLoader. Here, $N \geq 1$ denotes the number of negatives per position.
 
@@ -107,10 +209,10 @@ $$
 = \{(b,t) \mid \texttt{loss\_mask}_{b,t} = \mathrm{True}\}.
 $$
 
-With temperature fixed at $1$, the batch loss is
+With temperature fixed at $1$, the InfoNCE loss is
 
 $$
-\mathcal{L}
+\mathcal{L}_{\mathrm{InfoNCE}}
 = -\frac{1}{|\mathcal{V}|}
 \sum_{(b,t) \in \mathcal{V}}
 \log
@@ -129,3 +231,29 @@ valid training positions raises an error.
 This objective follows the
 [InfoNCE formulation](https://arxiv.org/html/1807.03748v2#S2.SS3) with one positive
 and $N$ negatives per prediction.
+
+### Embedding Regularization Loss
+
+For the training item catalog $\mathcal{I}_{\mathrm{train}}$, the total objective is
+
+$$
+\mathcal{L}_{\mathrm{total}}
+= \mathcal{L}_{\mathrm{InfoNCE}}
++ \lambda\,\mathcal{R}_{\mathrm{emb}},
+\qquad
+\mathcal{R}_{\mathrm{emb}}
+= \frac{1}{2}\sum_{i \in \mathcal{I}_{\mathrm{train}}}\lVert e(i)\rVert_2^2.
+$$
+
+Set $\lambda$ using `embedding_reg_weight` in `config.yaml` (default `1.0e-6`);
+set it to `0` to skip regularization. The sum includes each training catalog
+item once per step, independent of its frequency in the batch. Padding, items
+absent from training, positional embeddings, and encoder parameters do not
+contribute to this penalty. `compute_loss` returns only InfoNCE; the trainer
+adds the weighted result of `embedding_regularization_loss` before backpropagation.
+
+Step and epoch logs report total `loss`, `info_nce_loss`, and `embedding_reg_loss`.
+The latter is the weighted contribution $\lambda\mathcal{R}_{\mathrm{emb}}$.
+Epoch averages are weighted by the number of valid sequence positions and are
+also saved as `train_loss`, `train_info_nce_loss`, and `train_embedding_reg_loss`
+in `history.json`. Validation metrics and early stopping use ranking scores.

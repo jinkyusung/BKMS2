@@ -24,3 +24,20 @@ CSV columns: `user_id` (user ID), `parent_asin` (item ID), `rating` (star rating
 | Users | Items | Interactions |
 | ---: | ---: | ---: |
 | ≈729.6K | ≈207.6K | ≈6.6M |
+
+## Embedding training
+
+```bash
+conda run --no-capture-output -n BKMS2 python -m embedder.trainer
+```
+
+Each epoch logs validation Recall@k, NDCG@k, and HR@k for
+`k = 10, 20, 50, 100` to `checkpoints/sasrec/train.log`.
+The best model and its item embeddings are saved in the same directory.
+Manage all training settings in `embedder/config.yaml`; the only trainer CLI
+option is `--config` to select another complete YAML file. Early stopping uses
+validation NDCG@10 with `patience: 10` by default (`patience: 0` disables it).
+Item embedding L2 regularization uses `embedding_reg_weight: 1.0e-6`
+(`0` disables it).
+See [embedder documentation](docs/embedder.md) for
+evaluation details and training options.

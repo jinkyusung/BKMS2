@@ -1,4 +1,5 @@
 /data/
+/checkpoints/
 /tests/
 __pycache__/
 *.py[cod]

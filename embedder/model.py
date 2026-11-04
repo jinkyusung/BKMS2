@@ -193,3 +193,19 @@ class SASRec(nn.Module):
         if item_ids is None:
             return self.item_embedding.weight[1:]
         return self.item_embedding(item_ids)
+
+    def embedding_regularization_loss(
+        self, catalog_mask: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        """Return half the sum of squared item weights, excluding padding.
+
+        An optional boolean mask of shape [num_items + 1] selects the training
+        catalog. Each selected item contributes once, independent of batch
+        frequency. Position embeddings and encoder parameters are excluded.
+        """
+        embeddings = self.get_item_embeddings()
+        if catalog_mask is not None:
+            if catalog_mask.shape != (self.num_items + 1,) or catalog_mask.dtype != torch.bool:
+                raise ValueError("catalog_mask must be boolean with shape [num_items + 1].")
+            embeddings = embeddings[catalog_mask[1:].to(embeddings.device)]
+        return 0.5 * embeddings.square().sum()

@@ -1,6 +1,7 @@
 """Load cached interaction tensors, or create them from the downloaded CSV."""
 
 import argparse
+import logging
 from pathlib import Path
 import sys
 
@@ -37,13 +38,16 @@ def load_config(config_path: str | Path = DEFAULT_CONFIG) -> dict[str, Path]:
 def load_or_create_data(
     csv_path: str | Path,
     cache_path: str | Path,
+    *,
+    logger: logging.Logger | None = None,
 ) -> dict[str, torch.Tensor | list[str | None]]:
     """Prefer the existing CPU tensor cache; otherwise convert and save the CSV."""
     csv_path = Path(csv_path)
     cache_path = Path(cache_path)
+    log = logger.info if logger is not None else print
 
     if cache_path.is_file():
-        print(f"Loading tensor cache: {cache_path}")
+        log(f"Loading tensor cache: {cache_path}")
         return torch.load(cache_path, map_location="cpu", weights_only=True)
 
     if not csv_path.is_file():
@@ -52,9 +56,9 @@ def load_or_create_data(
             "Run 'bash scripts/download_beauty.sh' from the repository root first."
         )
 
-    print(f"Converting CSV: {csv_path}")
+    log(f"Converting CSV: {csv_path}")
     data = csv_to_tensor(csv_path, cache_path)
-    print(f"Saved tensor cache: {cache_path}")
+    log(f"Saved tensor cache: {cache_path}")
     return data
 
 
