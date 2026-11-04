@@ -43,3 +43,27 @@ Item embedding L2 regularization uses `embedding_reg_weight: 1.0e-6`
 (`0` disables it).
 See [embedder documentation](docs/embedder.md) for
 evaluation details and training options.
+
+## Test evaluation
+
+Load the trained `best.pt` and evaluate the reserved test split from the repository root:
+
+```bash
+conda run --no-capture-output -n BKMS2 python evaluate.py
+```
+
+The root-level `evaluate.py` computes exact target ranks over the entire training
+item catalog, without negative sampling or approximate retrieval. It reports
+test Recall/NDCG/HR at 10, 20, 50, and 100, and saves
+`checkpoints/sasrec/test_metrics.json`. Use the same data and `--config` as training;
+the model architecture is restored from the checkpoint. For another checkpoint
+or to export each user's full target rank:
+
+```bash
+conda run --no-capture-output -n BKMS2 python evaluate.py \
+  --checkpoint checkpoints/sasrec/best.pt \
+  --ranks-output checkpoints/sasrec/test_ranks.csv
+```
+
+Use `--batch-size`, `--item-chunk-size`, `--num-workers`, or `--device` to adjust
+evaluation resources. See [test evaluation details](docs/embedder.md#test-evaluation).

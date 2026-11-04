@@ -104,6 +104,60 @@ model.eval()
 trained_vectors = model.get_item_embeddings().detach()[checkpoint["catalog_mask"][1:]]
 ```
 
+## Test evaluation
+
+Run the standalone evaluator at the repository root after training:
+
+```bash
+conda run --no-capture-output -n BKMS2 python evaluate.py
+```
+
+`evaluate.py` loads `output_dir/best.pt` using the training YAML selected by
+`--config` (default: `embedder/config.yaml`). It restores the architecture and
+weights from the checkpoint, so later changes to model settings in YAML do not
+change the evaluated model. It loads the original tensor cache, or recreates it
+from the configured CSV, and requires its item mapping and reconstructed training
+catalog to match the checkpoint. Use the original data: existing checkpoints do
+not contain user histories or a dataset fingerprint, so these checks alone cannot
+detect every possible change to interactions.
+
+Only the test loader is constructed. For each chronological user history `h`,
+the target is `h[-1]`, and the input uses `h[:-1]`, including the validation
+interaction, filtered to trained items and truncated to the saved `max_len`.
+The candidate catalog still comes strictly from `h[:-2]` across eligible users.
+As in validation, users with fewer than four interactions and cold targets are
+excluded and counted. The full pre-test history is excluded from candidates,
+including truncated interactions; a repeated target remains eligible.
+
+Every catalog candidate is scored by raw inner product, with ties favoring the
+smaller internal item ID. The exact target rank is one plus the number of
+eligible candidates ahead of it. Ranks are computed beyond 100 as well; no
+negative sampling, approximate nearest-neighbor search, or rank cutoff is used.
+Target scores are read from the same matrix products as candidate scores to
+avoid inconsistent dot-product rounding. Scoring uses float32 without TF32 and
+processes item chunks to bound memory, with a preliminary scoring pass over
+chunks containing targets. Normal floating-point rounding still applies.
+
+The script prints test Recall@k, NDCG@k, and HR@k for `k = 10, 20, 50, 100`,
+using the same per-user definitions as validation. It saves metrics, checkpoint
+epoch, eligible/excluded user counts, and evaluation settings to
+`test_metrics.json` beside the checkpoint. Training artifacts are not changed.
+
+```bash
+conda run --no-capture-output -n BKMS2 python evaluate.py \
+  --config embedder/config.yaml \
+  --checkpoint checkpoints/sasrec/best.pt \
+  --device cuda:0 --batch-size 256 --item-chunk-size 4096 \
+  --output checkpoints/sasrec/test_metrics.json \
+  --ranks-output checkpoints/sasrec/test_ranks.csv
+```
+
+`--ranks-output` optionally exports original `user_id`, original `target_item`,
+and full one-based `rank` for every eligible test user as CSV. Resource overrides
+`--device`, `--batch-size`, `--item-chunk-size`, and `--num-workers` default to
+the training YAML. Relative paths resolve from the repository root, including
+when the script is invoked from another directory.
+
 ## Model
 
 `embedder.model.SASRec` uses shared item embeddings, learned positional
