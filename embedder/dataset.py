@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 import torch
-from torch.utils.data import Dataset, default_collate
+from torch.utils.data import Dataset, default_collate, get_worker_info
 
 
 @dataclass
@@ -34,7 +34,9 @@ class SASRecDataset(Dataset):
 
     ``padding_mask`` and ``causal_mask`` use True for blocked positions, as in
     PyTorch MultiheadAttention. Apply ``loss_mask`` to training losses. Targets
-    are next-item indices, not ratings; this dataset does not sample negatives.
+    are next-item indices, not ratings. Training samples include N negatives per
+    valid position, drawn uniformly with replacement from the training catalog
+    excluding the user's full training history.
     """
 
     def __init__(
@@ -44,15 +46,23 @@ class SASRecDataset(Dataset):
         max_len: int,
         user_ids: torch.Tensor,
         catalog_mask: torch.Tensor,
+        num_negatives: int = 1,
+        seed: int = 42,
     ) -> None:
         if split not in {"train", "valid", "test"}:
             raise ValueError("split must be 'train', 'valid', or 'test'.")
         if max_len < 1:
             raise ValueError("max_len must be positive.")
+        if num_negatives < 1:
+            raise ValueError("num_negatives must be positive.")
         self.sequences = sequences
         self.split = split
         self.max_len = max_len
         self.catalog_mask = catalog_mask
+        self.catalog_ids = catalog_mask.nonzero(as_tuple=False).flatten()
+        self.num_negatives = num_negatives
+        self._negative_seed = seed
+        self._negative_generator = torch.Generator().manual_seed(seed)
         self.num_short_users = int(
             ((sequences.offsets[2:] - sequences.offsets[1:-1]) < 4).sum()
         )
@@ -78,6 +88,32 @@ class SASRecDataset(Dataset):
             padded[-len(values) :] = values
         return padded
 
+    def _sample_negatives(
+        self, train_history: torch.Tensor, loss_mask: torch.Tensor
+    ) -> torch.Tensor:
+        worker = get_worker_info()
+        if worker is not None and self._negative_seed != worker.seed:
+            self._negative_seed = worker.seed
+            self._negative_generator.manual_seed(worker.seed)
+
+        seen = torch.unique(train_history[self.catalog_mask[train_history]])
+        num_available = len(self.catalog_ids) - len(seen)
+        if num_available < 1:
+            raise ValueError("The user's training history leaves no eligible negative items.")
+
+        negatives = torch.zeros(self.max_len, self.num_negatives, dtype=torch.int64)
+        ranks = torch.randint(
+            num_available, (int(loss_mask.sum()), self.num_negatives),
+            generator=self._negative_generator,
+        )
+        # Map unseen-item ranks to catalog positions without constructing a
+        # catalog-sized exclusion mask for every user or using rejection loops.
+        excluded_positions = torch.searchsorted(self.catalog_ids, seen)
+        gap_boundaries = excluded_positions - torch.arange(len(seen))
+        positions = ranks + torch.searchsorted(gap_boundaries, ranks, right=True)
+        negatives[loss_mask] = self.catalog_ids[positions]
+        return negatives
+
     def __getitem__(self, index: int) -> dict[str, torch.Tensor]:
         user_id = self.user_ids[index]
         start = int(self.sequences.offsets[user_id])
@@ -88,12 +124,14 @@ class SASRecDataset(Dataset):
             train = history[:-2]
             input_ids = self._left_pad(train[:-1])
             targets = self._left_pad(train[1:])
+            loss_mask = targets.ne(0)
             return {
                 "user_ids": user_id,
                 "input_ids": input_ids,
                 "targets": targets,
                 "padding_mask": input_ids.eq(0),
-                "loss_mask": targets.ne(0),
+                "loss_mask": loss_mask,
+                "negative_ids": self._sample_negatives(train, loss_mask),
             }
 
         target_position = -2 if self.split == "valid" else -1

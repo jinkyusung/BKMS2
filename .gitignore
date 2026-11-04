@@ -1,2 +1,5 @@
 /data/raw/
-/data/cache/
+/tests/
+__pycache__/
+*.py[cod]
+.pytest_cache/

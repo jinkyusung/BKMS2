@@ -112,6 +112,7 @@ def create_dataloaders(
     *,
     batch_size: int = 256,
     max_len: int = 50,
+    num_negatives: int = 1,
     num_workers: int = 0,
     seed: int = 42,
 ) -> dict[str, DataLoader]:
@@ -123,14 +124,18 @@ def create_dataloaders(
     Only train is shuffled, reproducibly using seed.
 
     Train batches contain user_ids [B], input_ids/targets/padding_mask/loss_mask
-    [B, max_len]. Evaluation targets have shape [B]; seen_items and seen_offsets
+    [B, max_len], plus negative_ids [B, max_len, num_negatives]. Negatives are
+    resampled on access from the training catalog, excluding each user's full
+    training history. Sampling is reproducible for a fixed seed and worker count.
+    A training history covering the entire catalog raises an error on access.
+    Evaluation targets have shape [B]; seen_items and seen_offsets
     pack the full untruncated histories used to exclude previously seen items.
     The dataset's catalog_mask identifies training items (padding is False),
     and causal_mask [max_len, max_len] blocks attention to future positions.
     num_short_users and num_cold_targets report excluded queries on each dataset.
     """
-    if batch_size < 1 or max_len < 1 or num_workers < 0:
-        raise ValueError("batch_size/max_len must be positive; num_workers >= 0.")
+    if batch_size < 1 or max_len < 1 or num_negatives < 1 or num_workers < 0:
+        raise ValueError("batch_size/max_len/num_negatives must be positive; num_workers >= 0.")
     if isinstance(data, (str, Path)):
         data = torch.load(data, map_location="cpu", weights_only=True)
     sequences = build_user_sequences(data)
@@ -150,7 +155,10 @@ def create_dataloaders(
 
     loaders = {}
     for index, split in enumerate(("train", "valid", "test")):
-        dataset = SASRecDataset(sequences, split, max_len, user_ids, catalog_mask)
+        dataset = SASRecDataset(
+            sequences, split, max_len, user_ids, catalog_mask,
+            num_negatives=num_negatives, seed=seed + index,
+        )
         loaders[split] = DataLoader(
             dataset,
             batch_size=batch_size,

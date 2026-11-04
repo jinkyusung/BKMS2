@@ -2,15 +2,19 @@
 
 import argparse
 from pathlib import Path
+import sys
 
 import torch
 import yaml
 
-from .data_utils import csv_to_tensor
-
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = Path(__file__).with_name("config.yaml")
+
+# Allow direct execution from any working directory.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from embedder.data_utils import csv_to_tensor
 
 
 def load_config(config_path: str | Path = DEFAULT_CONFIG) -> dict[str, Path]:
