@@ -20,9 +20,8 @@ if __package__ in (None, ""):
 from embedder.data_utils import create_dataloaders
 from embedder.model import SASRec
 from embedder.prepare_data import DEFAULT_CONFIG, load_or_create_data
-from embedder.training_config import TrainerConfig, load_trainer_config
+from embedder.training_config import EVAL_KS, TrainerConfig, load_trainer_config
 
-EVAL_KS = (10, 20, 50, 100)
 LOGGER = logging.getLogger("embedder.trainer")
 
 
@@ -67,8 +66,8 @@ def evaluate(
         raise ValueError("item_chunk_size must be positive.")
     if not ks or any(k < 1 for k in ks):
         raise ValueError("Metric cutoffs must be positive.")
-    if loader.dataset.split not in {"valid", "test"}:
-        raise ValueError("Evaluation requires a validation or test loader.")
+    if loader.dataset.split != "valid":
+        raise ValueError("Trainer evaluation requires a validation loader.")
     if not len(loader.dataset):
         raise ValueError("No eligible evaluation users remain after filtering cold targets.")
     model.eval()
@@ -213,6 +212,7 @@ def _run_training(config: TrainerConfig) -> None:
     loaders = create_dataloaders(
         data, batch_size=config.batch_size, max_len=config.max_len,
         num_negatives=config.num_negatives, num_workers=config.num_workers, seed=config.seed,
+        splits=("train", "valid"),
     )
     train_dataset = loaders["train"].dataset
     valid_dataset = loaders["valid"].dataset
@@ -241,10 +241,11 @@ def _run_training(config: TrainerConfig) -> None:
     best_epoch = 0
     early_stop_score = -math.inf
     epochs_without_improvement = 0
+    monitor = config.monitor_metric
     if config.patience:
         LOGGER.info(
-            "Early stopping: monitor=NDCG@10, patience=%s, min_delta=%s",
-            config.patience, config.min_delta,
+            "Early stopping: monitor=%s, patience=%s, min_delta=%s",
+            monitor, config.patience, config.min_delta,
         )
     else:
         LOGGER.info("Early stopping disabled (patience=0).")
@@ -280,48 +281,44 @@ def _run_training(config: TrainerConfig) -> None:
             "train_embedding_reg_loss": losses["embedding_reg_loss"],
             "validation": metrics,
         })
-        if metrics["NDCG@10"] > best_score:
-            best_score = metrics["NDCG@10"]
+        score = metrics[monitor]
+        if score > best_score:
+            best_score = score
             best_epoch = epoch
             torch.save({
                 "epoch": epoch,
                 "model_config": model_config,
                 "model_state_dict": model.state_dict(),
                 "embedding_reg_weight": config.embedding_reg_weight,
+                "monitor_metric": monitor,
+                "monitor_score": best_score,
                 "metrics": metrics,
                 "catalog_mask": train_dataset.catalog_mask,
                 "item_mapping": train_dataset.sequences.item_mapping,
             }, output_dir / "best.pt")
-            torch.save({
-                "item_ids": torch.arange(1, model.num_items + 1),
-                "embeddings": model.get_item_embeddings().detach().cpu(),
-                "item_mapping": train_dataset.sequences.item_mapping[1:],
-                "catalog_mask": train_dataset.catalog_mask[1:],
-            }, output_dir / "item_embeddings.pt")
-            LOGGER.info("  Saved best model and item embeddings (NDCG@10=%.6f).", best_score)
+            LOGGER.info("  Saved best model checkpoint (validation %s=%.6f).", monitor, best_score)
         with (output_dir / "history.json").open("w", encoding="utf-8") as file:
             json.dump(history, file, indent=2, allow_nan=False)
         if config.patience:
-            score = metrics["NDCG@10"]
             if score > early_stop_score + config.min_delta:
                 early_stop_score = score
                 epochs_without_improvement = 0
             else:
                 epochs_without_improvement += 1
                 LOGGER.info(
-                    "  No significant NDCG@10 improvement: %s/%s epochs "
+                    "  No significant %s improvement: %s/%s epochs "
                     "(current=%.6f, reference=%.6f, min_delta=%s).",
-                    epochs_without_improvement, config.patience,
+                    monitor, epochs_without_improvement, config.patience,
                     score, early_stop_score, config.min_delta,
                 )
             if epochs_without_improvement >= config.patience:
                 LOGGER.info(
                     "Early stopping at epoch %s after %s validation epochs without "
-                    "significant NDCG@10 improvement. Best epoch: %s (NDCG@10=%.6f).",
-                    epoch, epochs_without_improvement, best_epoch, best_score,
+                    "significant %s improvement. Best epoch: %s (%s=%.6f).",
+                    epoch, epochs_without_improvement, monitor, best_epoch, monitor, best_score,
                 )
                 break
-    LOGGER.info("Best epoch: %s | validation NDCG@10=%.6f", best_epoch, best_score)
+    LOGGER.info("Best epoch: %s | validation %s=%.6f", best_epoch, monitor, best_score)
     LOGGER.info("Artifacts: %s", output_dir)
 
 

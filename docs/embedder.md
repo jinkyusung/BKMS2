@@ -23,6 +23,7 @@ hidden_dim: 256
 num_heads: 2
 lr: 0.001
 embedding_reg_weight: 1.0e-6
+monitor_metric: Recall@50
 patience: 10
 min_delta: 0.0
 device: auto
@@ -35,14 +36,17 @@ device: auto
 `log_every` for training step logs (default `100`, `0` disables them).
 The CSV is converted only if the tensor cache is missing.
 
-Early stopping monitors validation **NDCG@10**. By default, training stops after
+Model selection and early stopping monitor validation **Recall@50**
+(`monitor_metric: Recall@50`). The monitor can be any reported Recall, NDCG,
+or HR metric at k = 10, 20, 50, 100, and higher values are better.
+By default, training stops after
 **10 consecutive validation epochs without improvement** (`patience: 10`), up to
 the maximum `epochs`. Set `patience: 0` to disable early stopping.
 `min_delta` sets the minimum absolute increase required to reset patience
 (default `0.0`); the score must exceed the last significant improvement by
 strictly more than this amount. Smaller gains can accumulate toward that
-threshold. The best model and item embeddings still track the highest observed
-NDCG@10, including smaller gains. The stopping epoch and reason are logged, and
+threshold. The best model checkpoint still tracks the highest observed
+monitored metric, including smaller gains. The stopping epoch and reason are logged, and
 `history.json` includes every completed epoch, including the final one.
 
 Every epoch writes training loss and validation **Recall@k, NDCG@k, HR@k** for
@@ -56,8 +60,11 @@ inner products. Padding, items absent from training, and all previously seen
 items are excluded, including history truncated from the model input. A
 held-out target that also appears in the history remains eligible. Ties favor
 the smaller item ID. Cold validation targets and users with fewer than four
-interactions are excluded and their counts are logged. Test targets are not
-used for training or model selection.
+interactions are excluded and their counts are logged. The trainer constructs
+only train and validation loaders, and its evaluation function accepts only a
+validation loader. The final chronological interaction stays reserved for test;
+the existing split boundaries remain `train = h[:-2]`, `valid = h[-2]`.
+The shared data utility can construct a test loader separately when requested.
 
 Each user has one validation target. For its one-based rank `r`, Recall@k and
 HR@k are both `1` when `r <= k`, otherwise `0`; NDCG@k is `1 / log2(r + 1)`
@@ -73,17 +80,16 @@ The directory contains:
 - `train.log`: resolved configuration, data-loading messages, training progress,
   validation metrics, saved model details, and runtime errors.
 - `best.pt`: model weights, model configuration, regularization coefficient, item mapping, catalog mask,
-  epoch, and validation metrics for the highest validation NDCG@10.
-- `item_embeddings.pt`: item vectors from that same best epoch, their item IDs,
-  original string IDs, and training catalog mask. Row `j` corresponds to
-  `item_ids[j]` and `item_mapping[j]`; padding is excluded. Filter by
-  `catalog_mask` to select trained catalog items.
+  epoch, validation metrics, and monitor name/score for the highest validation
+  Recall@50 (or the metric chosen by `monitor_metric`).
 - `history.json`: total training loss, InfoNCE loss, weighted embedding
   regularization loss, and all validation metrics for each epoch.
 
 An existing output directory is reused and its artifacts, including `train.log`,
 are overwritten on each run.
-Load the selected model and embeddings with:
+The trainer writes one model `.pt` file, `best.pt`. Its `model_state_dict`
+contains all learned parameters, including item embeddings. Load the selected
+model and obtain its embeddings with:
 
 ```python
 import torch
@@ -95,8 +101,7 @@ model = SASRec(**checkpoint["model_config"])
 model.load_state_dict(checkpoint["model_state_dict"])
 model.eval()
 
-items = torch.load("checkpoints/sasrec/item_embeddings.pt", weights_only=True)
-trained_vectors = items["embeddings"][items["catalog_mask"]]
+trained_vectors = model.get_item_embeddings().detach()[checkpoint["catalog_mask"][1:]]
 ```
 
 ## Model
@@ -124,7 +129,7 @@ from embedder.data_utils import create_dataloaders
 from embedder.model import SASRec
 
 N = 64
-loaders = create_dataloaders(data, max_len=50, num_negatives=N)
+loaders = create_dataloaders(data, max_len=50, num_negatives=N, splits=("train", "valid"))
 num_items = loaders["train"].dataset.sequences.num_items
 model = SASRec(num_items=num_items, max_len=50)
 optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)

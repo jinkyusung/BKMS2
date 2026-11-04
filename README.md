@@ -33,10 +33,12 @@ conda run --no-capture-output -n BKMS2 python -m embedder.trainer
 
 Each epoch logs validation Recall@k, NDCG@k, and HR@k for
 `k = 10, 20, 50, 100` to `checkpoints/sasrec/train.log`.
-The best model and its item embeddings are saved in the same directory.
+The trainer creates train and validation loaders and saves the best model
+checkpoint as `checkpoints/sasrec/best.pt`, selected by validation Recall@50.
 Manage all training settings in `embedder/config.yaml`; the only trainer CLI
 option is `--config` to select another complete YAML file. Early stopping uses
-validation NDCG@10 with `patience: 10` by default (`patience: 0` disables it).
+validation `monitor_metric: Recall@50` with `patience: 10` by default
+(`patience: 0` disables it).
 Item embedding L2 regularization uses `embedding_reg_weight: 1.0e-6`
 (`0` disables it).
 See [embedder documentation](docs/embedder.md) for

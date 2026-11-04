@@ -1,6 +1,7 @@
 """Prepare Amazon Reviews tensors and chronological SASRec DataLoaders."""
 
 from pathlib import Path
+from typing import Literal
 
 import pandas as pd
 import torch
@@ -115,8 +116,14 @@ def create_dataloaders(
     num_negatives: int = 1,
     num_workers: int = 0,
     seed: int = 42,
+    splits: tuple[Literal["train", "valid", "test"], ...] = ("train", "valid", "test"),
 ) -> dict[str, DataLoader]:
-    """Create train/valid/test loaders from csv_to_tensor's result or .pt file.
+    """Create requested loaders from csv_to_tensor's result or .pt file.
+
+    ``splits`` selects which datasets and loaders are constructed. Selecting
+    only train/valid preserves the original chronological split boundaries and
+    leaves the test interaction held out. Split seeds do not depend on which
+    other splits are requested.
 
     For each chronological history h, train is h[:-2], validation targets h[-2],
     and test targets h[-1]. Validation inputs use train; test inputs also include
@@ -136,6 +143,11 @@ def create_dataloaders(
     """
     if batch_size < 1 or max_len < 1 or num_negatives < 1 or num_workers < 0:
         raise ValueError("batch_size/max_len/num_negatives must be positive; num_workers >= 0.")
+    if (
+        not splits or any(split not in {"train", "valid", "test"} for split in splits)
+        or len(set(splits)) != len(splits)
+    ):
+        raise ValueError("splits must contain distinct entries from 'train', 'valid', and 'test'.")
     if isinstance(data, (str, Path)):
         data = torch.load(data, map_location="cpu", weights_only=True)
     sequences = build_user_sequences(data)
@@ -154,7 +166,8 @@ def create_dataloaders(
     catalog_mask[sequences.items[train_mask]] = True
 
     loaders = {}
-    for index, split in enumerate(("train", "valid", "test")):
+    for split in splits:
+        index = ("train", "valid", "test").index(split)
         dataset = SASRecDataset(
             sequences, split, max_len, user_ids, catalog_mask,
             num_negatives=num_negatives, seed=seed + index,

@@ -8,6 +8,8 @@ import yaml
 
 from .prepare_data import DEFAULT_CONFIG, PROJECT_ROOT
 
+EVAL_KS = (10, 20, 50, 100)
+
 
 @dataclass(frozen=True)
 class TrainerConfig:
@@ -15,6 +17,7 @@ class TrainerConfig:
     cache_path: Path
     output_dir: Path
     epochs: int
+    monitor_metric: str
     patience: int
     min_delta: float
     batch_size: int
@@ -76,4 +79,7 @@ def load_trainer_config(config_path: str | Path = DEFAULT_CONFIG) -> TrainerConf
         raise ValueError("'hidden_dim' must be divisible by 'num_heads'.")
     if not isinstance(values["device"], str) or not values["device"].strip():
         raise ValueError("'device' must be a nonempty device string (auto, cpu, cuda, or cuda:N).")
+    metrics = {f"{name}@{k}" for name in ("Recall", "NDCG", "HR") for k in EVAL_KS}
+    if not isinstance(values["monitor_metric"], str) or values["monitor_metric"] not in metrics:
+        raise ValueError(f"'monitor_metric' must be one of: {', '.join(sorted(metrics))}.")
     return TrainerConfig(**values)

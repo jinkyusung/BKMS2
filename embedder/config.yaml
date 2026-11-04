@@ -21,7 +21,8 @@ num_workers: 0
 seed: 42
 device: auto               # auto, cpu, cuda, or cuda:N
 
-# Early stopping on validation NDCG@10
+# Model selection and early stopping on validation metrics
+monitor_metric: Recall@50
 patience: 10               # 0 disables early stopping.
 min_delta: 0.0
 
