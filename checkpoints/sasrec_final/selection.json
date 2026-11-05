@@ -1,0 +1,28 @@
+{
+  "status": "selected_by_user",
+  "reason": "Stop remaining search and finalize lr=0.0003, dropout=0.5",
+  "seed": 42,
+  "source_checkpoint": "checkpoints/sasrec_search_20261105/dropout05/best.pt",
+  "checkpoint": "checkpoints/sasrec_final/best.pt",
+  "config": "checkpoints/sasrec_final/config.yaml",
+  "best_epoch": 19,
+  "validation": {
+    "Recall@10": 0.03599655438232639,
+    "NDCG@10": 0.020854947160867266,
+    "HR@10": 0.03599655438232639,
+    "Recall@20": 0.051307057755245924,
+    "NDCG@20": 0.024706219527839742,
+    "HR@20": 0.051307057755245924,
+    "Recall@50": 0.08055502975137235,
+    "NDCG@50": 0.030478045582328774,
+    "HR@50": 0.08055502975137235,
+    "Recall@100": 0.11187969966065055,
+    "NDCG@100": 0.035540529661571334,
+    "HR@100": 0.11187969966065055
+  },
+  "checkpoint_sha256": "f0e1638b150ef07f888c1e2758bef4fe98934d2902f5118929320e7ce9fc2999",
+  "cancelled_jobs": [
+    "179427 (remaining array tasks)",
+    "179437 (automatic selection)"
+  ]
+}

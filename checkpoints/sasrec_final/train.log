@@ -1,0 +1,285 @@
+2026-11-05 03:56:24,700 | INFO | Configuration file: /data/projects/jinkyu/BKMS2/checkpoints/sasrec_search_20261105/dropout05/config.yaml
+2026-11-05 03:56:24,700 | INFO | Training configuration: {'csv_path': PosixPath('/data/projects/jinkyu/BKMS2/data/raw/Beauty_and_Personal_Care.csv'), 'cache_path': PosixPath('/data/projects/jinkyu/BKMS2/data/cache/Beauty_and_Personal_Care.pt'), 'output_dir': PosixPath('/data/projects/jinkyu/BKMS2/checkpoints/sasrec_search_20261105/dropout05'), 'epochs': 40, 'monitor_metric': 'Recall@50', 'patience': 6, 'min_delta': 0.0, 'batch_size': 4096, 'max_len': 50, 'hidden_dim': 256, 'num_blocks': 2, 'num_heads': 2, 'dropout': 0.5, 'num_negatives': 64, 'lr': 0.0003, 'embedding_reg_weight': 1e-06, 'grad_clip': 1.0, 'num_workers': 0, 'seed': 42, 'device': 'cuda', 'item_chunk_size': 4096, 'log_every': 100}
+2026-11-05 03:56:24,704 | INFO | Loading tensor cache: /data/projects/jinkyu/BKMS2/data/cache/Beauty_and_Personal_Care.pt
+2026-11-05 03:56:36,323 | INFO | Device: cuda | train users: 729,576 | validation users: 729,042 | training catalog: 207,385 items
+Excluded short users: 0 | cold validation targets: 534
+Validation: full training catalog, seen items excluded, target retained; one target per user (Recall@k = HR@k).
+2026-11-05 03:56:36,323 | INFO | Early stopping: monitor=Recall@50, patience=6, min_delta=0.0
+2026-11-05 03:56:36,323 | INFO | Epoch 1/40
+2026-11-05 03:58:48,188 | INFO |   step 100/179 loss=3.556900 info_nce_loss=3.545637 embedding_reg_loss=0.011263
+2026-11-05 04:00:29,379 | INFO |   step 179/179 loss=3.380963 info_nce_loss=3.369259 embedding_reg_loss=0.011705
+2026-11-05 04:00:29,380 | INFO |   Running full-catalog validation...
+2026-11-05 04:02:24,673 | INFO |   train_loss=3.380963 info_nce_loss=3.369259 embedding_reg_loss=0.011705 | elapsed=348.3s
+2026-11-05 04:02:24,673 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 04:02:24,673 | INFO |    10     0.009267     0.005146     0.009267
+2026-11-05 04:02:24,673 | INFO |    20     0.015020     0.006584     0.015020
+2026-11-05 04:02:24,673 | INFO |    50     0.027933     0.009122     0.027933
+2026-11-05 04:02:24,673 | INFO |   100     0.044393     0.011779     0.044393
+2026-11-05 04:02:25,908 | INFO |   Saved best model checkpoint (validation Recall@50=0.027933).
+2026-11-05 04:02:25,957 | INFO | Epoch 2/40
+2026-11-05 04:04:34,253 | INFO |   step 100/179 loss=3.068263 info_nce_loss=3.055654 embedding_reg_loss=0.012609
+2026-11-05 04:06:14,463 | INFO |   step 179/179 loss=3.051230 info_nce_loss=3.038496 embedding_reg_loss=0.012734
+2026-11-05 04:06:14,463 | INFO |   Running full-catalog validation...
+2026-11-05 04:08:09,880 | INFO |   train_loss=3.051230 info_nce_loss=3.038496 embedding_reg_loss=0.012734 | elapsed=343.9s
+2026-11-05 04:08:09,880 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 04:08:09,880 | INFO |    10     0.009560     0.005226     0.009560
+2026-11-05 04:08:09,880 | INFO |    20     0.015050     0.006601     0.015050
+2026-11-05 04:08:09,880 | INFO |    50     0.027858     0.009125     0.027858
+2026-11-05 04:08:09,880 | INFO |   100     0.044940     0.011871     0.044940
+2026-11-05 04:08:10,049 | INFO |   No significant Recall@50 improvement: 1/6 epochs (current=0.027858, reference=0.027933, min_delta=0.0).
+2026-11-05 04:08:10,049 | INFO | Epoch 3/40
+2026-11-05 04:10:19,309 | INFO |   step 100/179 loss=2.948970 info_nce_loss=2.935748 embedding_reg_loss=0.013223
+2026-11-05 04:12:00,533 | INFO |   step 179/179 loss=2.916962 info_nce_loss=2.903576 embedding_reg_loss=0.013386
+2026-11-05 04:12:00,534 | INFO |   Running full-catalog validation...
+2026-11-05 04:13:56,054 | INFO |   train_loss=2.916962 info_nce_loss=2.903576 embedding_reg_loss=0.013386 | elapsed=346.0s
+2026-11-05 04:13:56,054 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 04:13:56,054 | INFO |    10     0.012194     0.006506     0.012194
+2026-11-05 04:13:56,054 | INFO |    20     0.019275     0.008280     0.019275
+2026-11-05 04:13:56,054 | INFO |    50     0.035267     0.011421     0.035267
+2026-11-05 04:13:56,054 | INFO |   100     0.055636     0.014707     0.055636
+2026-11-05 04:13:57,113 | INFO |   Saved best model checkpoint (validation Recall@50=0.035267).
+2026-11-05 04:13:57,145 | INFO | Epoch 4/40
+2026-11-05 04:16:06,790 | INFO |   step 100/179 loss=2.773487 info_nce_loss=2.759486 embedding_reg_loss=0.014001
+2026-11-05 04:17:46,762 | INFO |   step 179/179 loss=2.759939 info_nce_loss=2.745765 embedding_reg_loss=0.014174
+2026-11-05 04:17:46,762 | INFO |   Running full-catalog validation...
+2026-11-05 04:19:42,221 | INFO |   train_loss=2.759939 info_nce_loss=2.745765 embedding_reg_loss=0.014174 | elapsed=345.1s
+2026-11-05 04:19:42,221 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 04:19:42,221 | INFO |    10     0.013811     0.007390     0.013811
+2026-11-05 04:19:42,221 | INFO |    20     0.022059     0.009456     0.022059
+2026-11-05 04:19:42,221 | INFO |    50     0.040673     0.013117     0.040673
+2026-11-05 04:19:42,221 | INFO |   100     0.062821     0.016693     0.062821
+2026-11-05 04:19:43,116 | INFO |   Saved best model checkpoint (validation Recall@50=0.040673).
+2026-11-05 04:19:43,193 | INFO | Epoch 5/40
+2026-11-05 04:21:51,710 | INFO |   step 100/179 loss=2.656085 info_nce_loss=2.641272 embedding_reg_loss=0.014813
+2026-11-05 04:23:32,016 | INFO |   step 179/179 loss=2.647932 info_nce_loss=2.632934 embedding_reg_loss=0.014999
+2026-11-05 04:23:32,016 | INFO |   Running full-catalog validation...
+2026-11-05 04:25:27,385 | INFO |   train_loss=2.647932 info_nce_loss=2.632934 embedding_reg_loss=0.014999 | elapsed=344.2s
+2026-11-05 04:25:27,386 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 04:25:27,386 | INFO |    10     0.015963     0.008422     0.015963
+2026-11-05 04:25:27,386 | INFO |    20     0.025484     0.010810     0.025484
+2026-11-05 04:25:27,386 | INFO |    50     0.046365     0.014921     0.046365
+2026-11-05 04:25:27,386 | INFO |   100     0.070672     0.018843     0.070672
+2026-11-05 04:25:28,336 | INFO |   Saved best model checkpoint (validation Recall@50=0.046365).
+2026-11-05 04:25:28,377 | INFO | Epoch 6/40
+2026-11-05 04:27:37,032 | INFO |   step 100/179 loss=2.549307 info_nce_loss=2.533617 embedding_reg_loss=0.015690
+2026-11-05 04:29:17,285 | INFO |   step 179/179 loss=2.543676 info_nce_loss=2.527782 embedding_reg_loss=0.015895
+2026-11-05 04:29:17,286 | INFO |   Running full-catalog validation...
+2026-11-05 04:31:12,141 | INFO |   train_loss=2.543676 info_nce_loss=2.527782 embedding_reg_loss=0.015895 | elapsed=343.8s
+2026-11-05 04:31:12,141 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 04:31:12,141 | INFO |    10     0.018029     0.009569     0.018029
+2026-11-05 04:31:12,141 | INFO |    20     0.028942     0.012310     0.028942
+2026-11-05 04:31:12,141 | INFO |    50     0.051398     0.016732     0.051398
+2026-11-05 04:31:12,141 | INFO |   100     0.077664     0.020972     0.077664
+2026-11-05 04:31:13,207 | INFO |   Saved best model checkpoint (validation Recall@50=0.051398).
+2026-11-05 04:31:13,317 | INFO | Epoch 7/40
+2026-11-05 04:33:20,480 | INFO |   step 100/179 loss=2.434905 info_nce_loss=2.418242 embedding_reg_loss=0.016662
+2026-11-05 04:35:00,083 | INFO |   step 179/179 loss=2.428701 info_nce_loss=2.411808 embedding_reg_loss=0.016893
+2026-11-05 04:35:00,084 | INFO |   Running full-catalog validation...
+2026-11-05 04:36:55,054 | INFO |   train_loss=2.428701 info_nce_loss=2.411808 embedding_reg_loss=0.016893 | elapsed=341.7s
+2026-11-05 04:36:55,055 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 04:36:55,055 | INFO |    10     0.020615     0.010965     0.020615
+2026-11-05 04:36:55,055 | INFO |    20     0.032320     0.013902     0.032320
+2026-11-05 04:36:55,055 | INFO |    50     0.057303     0.018818     0.057303
+2026-11-05 04:36:55,055 | INFO |   100     0.085331     0.023345     0.085331
+2026-11-05 04:36:56,226 | INFO |   Saved best model checkpoint (validation Recall@50=0.057303).
+2026-11-05 04:36:56,296 | INFO | Epoch 8/40
+2026-11-05 04:39:03,846 | INFO |   step 100/179 loss=2.316484 info_nce_loss=2.298740 embedding_reg_loss=0.017744
+2026-11-05 04:40:43,659 | INFO |   step 179/179 loss=2.315386 info_nce_loss=2.297391 embedding_reg_loss=0.017995
+2026-11-05 04:40:43,659 | INFO |   Running full-catalog validation...
+2026-11-05 04:42:38,441 | INFO |   train_loss=2.315386 info_nce_loss=2.297391 embedding_reg_loss=0.017995 | elapsed=342.1s
+2026-11-05 04:42:38,441 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 04:42:38,441 | INFO |    10     0.022897     0.012274     0.022897
+2026-11-05 04:42:38,441 | INFO |    20     0.035630     0.015467     0.035630
+2026-11-05 04:42:38,441 | INFO |    50     0.062147     0.020694     0.062147
+2026-11-05 04:42:38,441 | INFO |   100     0.092170     0.025544     0.092170
+2026-11-05 04:42:39,446 | INFO |   Saved best model checkpoint (validation Recall@50=0.062147).
+2026-11-05 04:42:39,580 | INFO | Epoch 9/40
+2026-11-05 04:44:46,769 | INFO |   step 100/179 loss=2.208673 info_nce_loss=2.189767 embedding_reg_loss=0.018906
+2026-11-05 04:46:25,833 | INFO |   step 179/179 loss=2.209582 info_nce_loss=2.190411 embedding_reg_loss=0.019171
+2026-11-05 04:46:25,834 | INFO |   Running full-catalog validation...
+2026-11-05 04:48:20,193 | INFO |   train_loss=2.209582 info_nce_loss=2.190411 embedding_reg_loss=0.019171 | elapsed=340.6s
+2026-11-05 04:48:20,194 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 04:48:20,194 | INFO |    10     0.025396     0.013615     0.025396
+2026-11-05 04:48:20,194 | INFO |    20     0.039046     0.017043     0.039046
+2026-11-05 04:48:20,194 | INFO |    50     0.066914     0.022535     0.066914
+2026-11-05 04:48:20,194 | INFO |   100     0.097683     0.027507     0.097683
+2026-11-05 04:48:21,125 | INFO |   Saved best model checkpoint (validation Recall@50=0.066914).
+2026-11-05 04:48:21,171 | INFO | Epoch 10/40
+2026-11-05 04:50:28,272 | INFO |   step 100/179 loss=2.104310 info_nce_loss=2.084170 embedding_reg_loss=0.020140
+2026-11-05 04:52:07,481 | INFO |   step 179/179 loss=2.108480 info_nce_loss=2.088058 embedding_reg_loss=0.020421
+2026-11-05 04:52:07,481 | INFO |   Running full-catalog validation...
+2026-11-05 04:54:02,216 | INFO |   train_loss=2.108480 info_nce_loss=2.088058 embedding_reg_loss=0.020421 | elapsed=341.0s
+2026-11-05 04:54:02,217 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 04:54:02,217 | INFO |    10     0.027285     0.014758     0.027285
+2026-11-05 04:54:02,217 | INFO |    20     0.041612     0.018354     0.041612
+2026-11-05 04:54:02,217 | INFO |    50     0.070273     0.024009     0.070273
+2026-11-05 04:54:02,217 | INFO |   100     0.102035     0.029143     0.102035
+2026-11-05 04:54:03,152 | INFO |   Saved best model checkpoint (validation Recall@50=0.070273).
+2026-11-05 04:54:03,221 | INFO | Epoch 11/40
+2026-11-05 04:56:10,245 | INFO |   step 100/179 loss=2.008272 info_nce_loss=1.986828 embedding_reg_loss=0.021444
+2026-11-05 04:57:49,370 | INFO |   step 179/179 loss=2.014051 info_nce_loss=1.992313 embedding_reg_loss=0.021739
+2026-11-05 04:57:49,370 | INFO |   Running full-catalog validation...
+2026-11-05 04:59:44,069 | INFO |   train_loss=2.014051 info_nce_loss=1.992313 embedding_reg_loss=0.021739 | elapsed=340.8s
+2026-11-05 04:59:44,069 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 04:59:44,069 | INFO |    10     0.028950     0.015852     0.028950
+2026-11-05 04:59:44,069 | INFO |    20     0.043781     0.019574     0.043781
+2026-11-05 04:59:44,069 | INFO |    50     0.073016     0.025338     0.073016
+2026-11-05 04:59:44,069 | INFO |   100     0.105260     0.030550     0.105260
+2026-11-05 04:59:45,100 | INFO |   Saved best model checkpoint (validation Recall@50=0.073016).
+2026-11-05 04:59:45,146 | INFO | Epoch 12/40
+2026-11-05 05:01:52,116 | INFO |   step 100/179 loss=1.916530 info_nce_loss=1.893727 embedding_reg_loss=0.022803
+2026-11-05 05:03:31,193 | INFO |   step 179/179 loss=1.924521 info_nce_loss=1.901411 embedding_reg_loss=0.023109
+2026-11-05 05:03:31,193 | INFO |   Running full-catalog validation...
+2026-11-05 05:05:25,737 | INFO |   train_loss=1.924521 info_nce_loss=1.901411 embedding_reg_loss=0.023109 | elapsed=340.6s
+2026-11-05 05:05:25,737 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 05:05:25,737 | INFO |    10     0.030662     0.016930     0.030662
+2026-11-05 05:05:25,738 | INFO |    20     0.045532     0.020665     0.045532
+2026-11-05 05:05:25,738 | INFO |    50     0.075406     0.026558     0.075406
+2026-11-05 05:05:25,738 | INFO |   100     0.107847     0.031803     0.107847
+2026-11-05 05:05:27,016 | INFO |   Saved best model checkpoint (validation Recall@50=0.075406).
+2026-11-05 05:05:27,040 | INFO | Epoch 13/40
+2026-11-05 05:07:34,276 | INFO |   step 100/179 loss=1.830764 info_nce_loss=1.806549 embedding_reg_loss=0.024215
+2026-11-05 05:09:13,443 | INFO |   step 179/179 loss=1.841591 info_nce_loss=1.817060 embedding_reg_loss=0.024531
+2026-11-05 05:09:13,444 | INFO |   Running full-catalog validation...
+2026-11-05 05:11:08,126 | INFO |   train_loss=1.841591 info_nce_loss=1.817060 embedding_reg_loss=0.024531 | elapsed=341.1s
+2026-11-05 05:11:08,126 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 05:11:08,126 | INFO |    10     0.031924     0.017859     0.031924
+2026-11-05 05:11:08,126 | INFO |    20     0.047340     0.021732     0.047340
+2026-11-05 05:11:08,126 | INFO |    50     0.077016     0.027584     0.077016
+2026-11-05 05:11:08,126 | INFO |   100     0.109704     0.032871     0.109704
+2026-11-05 05:11:09,705 | INFO |   Saved best model checkpoint (validation Recall@50=0.077016).
+2026-11-05 05:11:09,707 | INFO | Epoch 14/40
+2026-11-05 05:13:16,638 | INFO |   step 100/179 loss=1.749015 info_nce_loss=1.723348 embedding_reg_loss=0.025666
+2026-11-05 05:14:55,372 | INFO |   step 179/179 loss=1.761746 info_nce_loss=1.735758 embedding_reg_loss=0.025988
+2026-11-05 05:14:55,372 | INFO |   Running full-catalog validation...
+2026-11-05 05:16:49,987 | INFO |   train_loss=1.761746 info_nce_loss=1.735758 embedding_reg_loss=0.025988 | elapsed=340.3s
+2026-11-05 05:16:49,987 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 05:16:49,987 | INFO |    10     0.033126     0.018608     0.033126
+2026-11-05 05:16:49,987 | INFO |    20     0.048387     0.022444     0.048387
+2026-11-05 05:16:49,987 | INFO |    50     0.078288     0.028341     0.078288
+2026-11-05 05:16:49,987 | INFO |   100     0.110850     0.033605     0.110850
+2026-11-05 05:16:50,873 | INFO |   Saved best model checkpoint (validation Recall@50=0.078288).
+2026-11-05 05:16:51,073 | INFO | Epoch 15/40
+2026-11-05 05:18:57,882 | INFO |   step 100/179 loss=1.674782 info_nce_loss=1.647640 embedding_reg_loss=0.027142
+2026-11-05 05:20:37,133 | INFO |   step 179/179 loss=1.687144 info_nce_loss=1.659675 embedding_reg_loss=0.027469
+2026-11-05 05:20:37,133 | INFO |   Running full-catalog validation...
+2026-11-05 05:22:31,612 | INFO |   train_loss=1.687144 info_nce_loss=1.659675 embedding_reg_loss=0.027469 | elapsed=340.5s
+2026-11-05 05:22:31,612 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 05:22:31,612 | INFO |    10     0.034153     0.019369     0.034153
+2026-11-05 05:22:31,612 | INFO |    20     0.049523     0.023227     0.049523
+2026-11-05 05:22:31,612 | INFO |    50     0.079400     0.029124     0.079400
+2026-11-05 05:22:31,612 | INFO |   100     0.111638     0.034335     0.111638
+2026-11-05 05:22:32,561 | INFO |   Saved best model checkpoint (validation Recall@50=0.079400).
+2026-11-05 05:22:32,665 | INFO | Epoch 16/40
+2026-11-05 05:24:40,122 | INFO |   step 100/179 loss=1.601184 info_nce_loss=1.572546 embedding_reg_loss=0.028638
+2026-11-05 05:26:19,762 | INFO |   step 179/179 loss=1.615637 info_nce_loss=1.586670 embedding_reg_loss=0.028967
+2026-11-05 05:26:19,763 | INFO |   Running full-catalog validation...
+2026-11-05 05:28:14,584 | INFO |   train_loss=1.615637 info_nce_loss=1.586670 embedding_reg_loss=0.028967 | elapsed=341.9s
+2026-11-05 05:28:14,584 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 05:28:14,584 | INFO |    10     0.034899     0.019911     0.034899
+2026-11-05 05:28:14,585 | INFO |    20     0.050388     0.023804     0.050388
+2026-11-05 05:28:14,585 | INFO |    50     0.080017     0.029643     0.080017
+2026-11-05 05:28:14,585 | INFO |   100     0.112389     0.034876     0.112389
+2026-11-05 05:28:15,964 | INFO |   Saved best model checkpoint (validation Recall@50=0.080017).
+2026-11-05 05:28:15,966 | INFO | Epoch 17/40
+2026-11-05 05:30:23,045 | INFO |   step 100/179 loss=1.532768 info_nce_loss=1.502626 embedding_reg_loss=0.030142
+2026-11-05 05:32:02,415 | INFO |   step 179/179 loss=1.548534 info_nce_loss=1.518063 embedding_reg_loss=0.030471
+2026-11-05 05:32:02,416 | INFO |   Running full-catalog validation...
+2026-11-05 05:33:57,201 | INFO |   train_loss=1.548534 info_nce_loss=1.518063 embedding_reg_loss=0.030471 | elapsed=341.2s
+2026-11-05 05:33:57,201 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 05:33:57,201 | INFO |    10     0.035264     0.020227     0.035264
+2026-11-05 05:33:57,201 | INFO |    20     0.050494     0.024057     0.050494
+2026-11-05 05:33:57,201 | INFO |    50     0.080235     0.029924     0.080235
+2026-11-05 05:33:57,201 | INFO |   100     0.112232     0.035100     0.112232
+2026-11-05 05:33:58,132 | INFO |   Saved best model checkpoint (validation Recall@50=0.080235).
+2026-11-05 05:33:58,201 | INFO | Epoch 18/40
+2026-11-05 05:36:05,608 | INFO |   step 100/179 loss=1.470101 info_nce_loss=1.438457 embedding_reg_loss=0.031643
+2026-11-05 05:37:44,754 | INFO |   step 179/179 loss=1.486891 info_nce_loss=1.454924 embedding_reg_loss=0.031967
+2026-11-05 05:37:44,754 | INFO |   Running full-catalog validation...
+2026-11-05 05:39:39,605 | INFO |   train_loss=1.486891 info_nce_loss=1.454924 embedding_reg_loss=0.031967 | elapsed=341.4s
+2026-11-05 05:39:39,605 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 05:39:39,605 | INFO |    10     0.035763     0.020636     0.035763
+2026-11-05 05:39:39,605 | INFO |    20     0.051116     0.024493     0.051116
+2026-11-05 05:39:39,605 | INFO |    50     0.080554     0.030299     0.080554
+2026-11-05 05:39:39,605 | INFO |   100     0.112282     0.035430     0.112282
+2026-11-05 05:39:40,474 | INFO |   Saved best model checkpoint (validation Recall@50=0.080554).
+2026-11-05 05:39:40,493 | INFO | Epoch 19/40
+2026-11-05 05:41:47,752 | INFO |   step 100/179 loss=1.411381 info_nce_loss=1.378255 embedding_reg_loss=0.033127
+2026-11-05 05:43:27,230 | INFO |   step 179/179 loss=1.428561 info_nce_loss=1.395113 embedding_reg_loss=0.033448
+2026-11-05 05:43:27,230 | INFO |   Running full-catalog validation...
+2026-11-05 05:45:21,854 | INFO |   train_loss=1.428561 info_nce_loss=1.395113 embedding_reg_loss=0.033448 | elapsed=341.4s
+2026-11-05 05:45:21,855 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 05:45:21,855 | INFO |    10     0.035997     0.020855     0.035997
+2026-11-05 05:45:21,855 | INFO |    20     0.051307     0.024706     0.051307
+2026-11-05 05:45:21,855 | INFO |    50     0.080555     0.030478     0.080555
+2026-11-05 05:45:21,855 | INFO |   100     0.111880     0.035541     0.111880
+2026-11-05 05:45:22,916 | INFO |   Saved best model checkpoint (validation Recall@50=0.080555).
+2026-11-05 05:45:22,976 | INFO | Epoch 20/40
+2026-11-05 05:47:30,061 | INFO |   step 100/179 loss=1.357378 info_nce_loss=1.322787 embedding_reg_loss=0.034591
+2026-11-05 05:49:09,327 | INFO |   step 179/179 loss=1.373899 info_nce_loss=1.338993 embedding_reg_loss=0.034906
+2026-11-05 05:49:09,328 | INFO |   Running full-catalog validation...
+2026-11-05 05:51:04,009 | INFO |   train_loss=1.373899 info_nce_loss=1.338993 embedding_reg_loss=0.034906 | elapsed=341.0s
+2026-11-05 05:51:04,009 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 05:51:04,009 | INFO |    10     0.036230     0.020948     0.036230
+2026-11-05 05:51:04,009 | INFO |    20     0.051304     0.024741     0.051304
+2026-11-05 05:51:04,009 | INFO |    50     0.080009     0.030411     0.080009
+2026-11-05 05:51:04,009 | INFO |   100     0.111182     0.035452     0.111182
+2026-11-05 05:51:04,108 | INFO |   No significant Recall@50 improvement: 1/6 epochs (current=0.080009, reference=0.080555, min_delta=0.0).
+2026-11-05 05:51:04,108 | INFO | Epoch 21/40
+2026-11-05 05:53:11,043 | INFO |   step 100/179 loss=1.306856 info_nce_loss=1.270830 embedding_reg_loss=0.036026
+2026-11-05 05:54:50,418 | INFO |   step 179/179 loss=1.324568 info_nce_loss=1.288235 embedding_reg_loss=0.036333
+2026-11-05 05:54:50,418 | INFO |   Running full-catalog validation...
+2026-11-05 05:56:45,187 | INFO |   train_loss=1.324568 info_nce_loss=1.288235 embedding_reg_loss=0.036333 | elapsed=341.1s
+2026-11-05 05:56:45,187 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 05:56:45,187 | INFO |    10     0.036223     0.021005     0.036223
+2026-11-05 05:56:45,187 | INFO |    20     0.051354     0.024812     0.051354
+2026-11-05 05:56:45,187 | INFO |    50     0.079941     0.030454     0.079941
+2026-11-05 05:56:45,187 | INFO |   100     0.110508     0.035394     0.110508
+2026-11-05 05:56:45,320 | INFO |   No significant Recall@50 improvement: 2/6 epochs (current=0.079941, reference=0.080555, min_delta=0.0).
+2026-11-05 05:56:45,352 | INFO | Epoch 22/40
+2026-11-05 05:58:52,239 | INFO |   step 100/179 loss=1.259663 info_nce_loss=1.222236 embedding_reg_loss=0.037427
+2026-11-05 06:00:31,504 | INFO |   step 179/179 loss=1.278360 info_nce_loss=1.240634 embedding_reg_loss=0.037726
+2026-11-05 06:00:31,504 | INFO |   Running full-catalog validation...
+2026-11-05 06:02:26,376 | INFO |   train_loss=1.278360 info_nce_loss=1.240634 embedding_reg_loss=0.037726 | elapsed=341.0s
+2026-11-05 06:02:26,376 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 06:02:26,376 | INFO |    10     0.036379     0.021170     0.036379
+2026-11-05 06:02:26,376 | INFO |    20     0.051374     0.024944     0.051374
+2026-11-05 06:02:26,376 | INFO |    50     0.079880     0.030567     0.079880
+2026-11-05 06:02:26,376 | INFO |   100     0.110300     0.035486     0.110300
+2026-11-05 06:02:26,485 | INFO |   No significant Recall@50 improvement: 3/6 epochs (current=0.079880, reference=0.080555, min_delta=0.0).
+2026-11-05 06:02:26,486 | INFO | Epoch 23/40
+2026-11-05 06:04:33,508 | INFO |   step 100/179 loss=1.217885 info_nce_loss=1.179099 embedding_reg_loss=0.038786
+2026-11-05 06:06:12,713 | INFO |   step 179/179 loss=1.235770 info_nce_loss=1.196694 embedding_reg_loss=0.039076
+2026-11-05 06:06:12,713 | INFO |   Running full-catalog validation...
+2026-11-05 06:08:07,303 | INFO |   train_loss=1.235770 info_nce_loss=1.196694 embedding_reg_loss=0.039076 | elapsed=340.8s
+2026-11-05 06:08:07,304 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 06:08:07,304 | INFO |    10     0.036200     0.021127     0.036200
+2026-11-05 06:08:07,304 | INFO |    20     0.051258     0.024915     0.051258
+2026-11-05 06:08:07,304 | INFO |    50     0.079249     0.030438     0.079249
+2026-11-05 06:08:07,304 | INFO |   100     0.109424     0.035318     0.109424
+2026-11-05 06:08:07,459 | INFO |   No significant Recall@50 improvement: 4/6 epochs (current=0.079249, reference=0.080555, min_delta=0.0).
+2026-11-05 06:08:07,459 | INFO | Epoch 24/40
+2026-11-05 06:10:14,690 | INFO |   step 100/179 loss=1.177292 info_nce_loss=1.137189 embedding_reg_loss=0.040102
+2026-11-05 06:11:54,105 | INFO |   step 179/179 loss=1.196530 info_nce_loss=1.156148 embedding_reg_loss=0.040382
+2026-11-05 06:11:54,105 | INFO |   Running full-catalog validation...
+2026-11-05 06:13:48,852 | INFO |   train_loss=1.196530 info_nce_loss=1.156148 embedding_reg_loss=0.040382 | elapsed=341.4s
+2026-11-05 06:13:48,852 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 06:13:48,852 | INFO |    10     0.036150     0.021110     0.036150
+2026-11-05 06:13:48,852 | INFO |    20     0.050801     0.024794     0.050801
+2026-11-05 06:13:48,852 | INFO |    50     0.078518     0.030264     0.078518
+2026-11-05 06:13:48,852 | INFO |   100     0.108386     0.035091     0.108386
+2026-11-05 06:13:48,942 | INFO |   No significant Recall@50 improvement: 5/6 epochs (current=0.078518, reference=0.080555, min_delta=0.0).
+2026-11-05 06:13:48,942 | INFO | Epoch 25/40
+2026-11-05 06:15:56,078 | INFO |   step 100/179 loss=1.143980 info_nce_loss=1.102609 embedding_reg_loss=0.041372
+2026-11-05 06:17:35,740 | INFO |   step 179/179 loss=1.162208 info_nce_loss=1.120567 embedding_reg_loss=0.041642
+2026-11-05 06:17:35,741 | INFO |   Running full-catalog validation...
+2026-11-05 06:19:30,795 | INFO |   train_loss=1.162208 info_nce_loss=1.120567 embedding_reg_loss=0.041642 | elapsed=341.9s
+2026-11-05 06:19:30,795 | INFO |     k     Recall@k      NDCG@k        HR@k
+2026-11-05 06:19:30,795 | INFO |    10     0.035970     0.021019     0.035970
+2026-11-05 06:19:30,795 | INFO |    20     0.050634     0.024706     0.050634
+2026-11-05 06:19:30,795 | INFO |    50     0.077996     0.030110     0.077996
+2026-11-05 06:19:30,795 | INFO |   100     0.107715     0.034914     0.107715
+2026-11-05 06:19:30,932 | INFO |   No significant Recall@50 improvement: 6/6 epochs (current=0.077996, reference=0.080555, min_delta=0.0).
+2026-11-05 06:19:30,932 | INFO | Early stopping at epoch 25 after 6 validation epochs without significant Recall@50 improvement. Best epoch: 19 (Recall@50=0.080555).
+2026-11-05 06:19:30,932 | INFO | Best epoch: 19 | validation Recall@50=0.080555
+2026-11-05 06:19:30,932 | INFO | Artifacts: /data/projects/jinkyu/BKMS2/checkpoints/sasrec_search_20261105/dropout05

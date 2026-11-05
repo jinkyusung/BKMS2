@@ -40,7 +40,7 @@ Model selection and early stopping monitor validation **Recall@50**
 (`monitor_metric: Recall@50`). The monitor can be any reported Recall, NDCG,
 or HR metric at k = 10, 20, 50, 100, and higher values are better.
 By default, training stops after
-**10 consecutive validation epochs without improvement** (`patience: 10`), up to
+**6 consecutive validation epochs without improvement** (`patience: 6`), up to
 the maximum `epochs`. Set `patience: 0` to disable early stopping.
 `min_delta` sets the minimum absolute increase required to reset patience
 (default `0.0`); the score must exceed the last significant improvement by
@@ -53,7 +53,7 @@ Every epoch writes training loss and validation **Recall@k, NDCG@k, HR@k** for
 **k = 10, 20, 50, 100** to `train.log` in the output directory. Normal training
 and data-loading messages go to this file instead of the console. Log entries
 include timestamps and severity levels; runtime exceptions include tracebacks.
-Follow progress with `tail -f checkpoints/sasrec/train.log`.
+Follow progress with `tail -f checkpoints/sasrec_final/train.log`.
 Validation holds out the penultimate interaction per
 eligible user and ranks it against the entire training item catalog using raw
 inner products. Padding, items absent from training, and all previously seen
@@ -73,7 +73,7 @@ Small catalogs use the same definitions even when `k` exceeds the catalog size.
 Evaluation scores items in chunks (`item_chunk_size: 4096`) to bound memory;
 it does not sample evaluation negatives.
 
-Outputs go to `checkpoints/sasrec/` by default; override with
+Outputs go to `checkpoints/sasrec_final/` by default; override with
 `output_dir` in YAML. Relative paths resolve from the repository root.
 The directory contains:
 
@@ -96,7 +96,7 @@ import torch
 
 from embedder.model import SASRec
 
-checkpoint = torch.load("checkpoints/sasrec/best.pt", map_location="cpu", weights_only=True)
+checkpoint = torch.load("checkpoints/sasrec_final/best.pt", map_location="cpu", weights_only=True)
 model = SASRec(**checkpoint["model_config"])
 model.load_state_dict(checkpoint["model_state_dict"])
 model.eval()
@@ -146,10 +146,10 @@ epoch, eligible/excluded user counts, and evaluation settings to
 ```bash
 conda run --no-capture-output -n BKMS2 python evaluate.py \
   --config embedder/config.yaml \
-  --checkpoint checkpoints/sasrec/best.pt \
+  --checkpoint checkpoints/sasrec_final/best.pt \
   --device cuda:0 --batch-size 256 --item-chunk-size 4096 \
-  --output checkpoints/sasrec/test_metrics.json \
-  --ranks-output checkpoints/sasrec/test_ranks.csv
+  --output checkpoints/sasrec_final/test_metrics.json \
+  --ranks-output checkpoints/sasrec_final/test_ranks.csv
 ```
 
 `--ranks-output` optionally exports original `user_id`, original `target_item`,

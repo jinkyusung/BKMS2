@@ -1,20 +1,20 @@
 # Relative paths are resolved from the repository root.
 csv_path: data/raw/Beauty_and_Personal_Care.csv
 cache_path: data/cache/Beauty_and_Personal_Care.pt
-output_dir: checkpoints/sasrec
+output_dir: checkpoints/sasrec_final
 
 # Model
 max_len: 50
 hidden_dim: 256
 num_blocks: 2
 num_heads: 2
-dropout: 0.2
+dropout: 0.5
 
 # Training
-epochs: 1000
+epochs: 40
 batch_size: 4096
 num_negatives: 64
-lr: 0.001
+lr: 0.0003
 embedding_reg_weight: 1.0e-6  # Item L2 coefficient; 0 disables regularization.
 grad_clip: 1.0              # 0 disables gradient clipping.
 num_workers: 0
@@ -23,7 +23,7 @@ device: auto               # auto, cpu, cuda, or cuda:N
 
 # Model selection and early stopping on validation metrics
 monitor_metric: Recall@50
-patience: 10               # 0 disables early stopping.
+patience: 6                # 0 disables early stopping.
 min_delta: 0.0
 
 # Evaluation and logging

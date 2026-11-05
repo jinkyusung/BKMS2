@@ -1,0 +1,36 @@
+{
+  "split": "test",
+  "checkpoint": "/data/projects/jinkyu/BKMS2/checkpoints/sasrec_final/best.pt",
+  "checkpoint_epoch": 19,
+  "model_config": {
+    "num_items": 207649,
+    "max_len": 50,
+    "hidden_dim": 256,
+    "num_blocks": 2,
+    "num_heads": 2,
+    "dropout": 0.5
+  },
+  "cache_path": "/data/projects/jinkyu/BKMS2/data/cache/Beauty_and_Personal_Care.pt",
+  "num_test_users": 728536,
+  "num_catalog_items": 207385,
+  "num_short_users": 0,
+  "num_cold_targets": 1040,
+  "batch_size": 4096,
+  "item_chunk_size": 4096,
+  "device": "cuda",
+  "elapsed_seconds": 88.36216812196653,
+  "metrics": {
+    "Recall@10": 0.030778163330295278,
+    "NDCG@10": 0.01777507645679111,
+    "HR@10": 0.030778163330295278,
+    "Recall@20": 0.044421964048447844,
+    "NDCG@20": 0.021204541008825673,
+    "HR@20": 0.044421964048447844,
+    "Recall@50": 0.07024498446198953,
+    "NDCG@50": 0.02629589856687019,
+    "HR@50": 0.07024498446198953,
+    "Recall@100": 0.0985043978609156,
+    "NDCG@100": 0.03086438213954619,
+    "HR@100": 0.0985043978609156
+  }
+}
