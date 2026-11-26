@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<text x="64" y="85.64" font-family="Pretendard, sans-serif" font-size="46" font-weight="700" text-anchor="start" fill="#000000">Next-Item Prediction</text>
+<text x="1554" y="862.6" font-family="Pretendard, sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#555555">5</text>
+<polyline points="1020,160 1020,807" fill="none" stroke="#BBBBBB" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="8 6" />
+<text x="88" y="191.84" font-family="Pretendard, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#000000">User A</text>
+<polyline points="263,187 947,187" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="280" y="164" width="68" height="46" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="314.0" y="193.52499999999998" font-family="Pretendard, sans-serif" font-size="29" font-weight="400" text-anchor="middle" fill="#000000">a₁</text>
+<rect x="393" y="164" width="68" height="46" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="427.0" y="193.52499999999998" font-family="Pretendard, sans-serif" font-size="29" font-weight="400" text-anchor="middle" fill="#000000">a₂</text>
+<rect x="506" y="164" width="68" height="46" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="540.0" y="193.52499999999998" font-family="Pretendard, sans-serif" font-size="29" font-weight="400" text-anchor="middle" fill="#000000">a₃</text>
+<rect x="619" y="164" width="68" height="46" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="653.0" y="193.52499999999998" font-family="Pretendard, sans-serif" font-size="29" font-weight="400" text-anchor="middle" fill="#000000">a₄</text>
+<rect x="732" y="164" width="68" height="46" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.65"/>
+<text x="766.0" y="193.52499999999998" font-family="Pretendard, sans-serif" font-size="29" font-weight="400" text-anchor="middle" fill="#000000">a₅</text>
+<rect x="845" y="164" width="68" height="46" rx="0" fill="#97D2FB" stroke="#000000" stroke-width="1.65"/>
+<text x="879.0" y="193.52499999999998" font-family="Pretendard, sans-serif" font-size="29" font-weight="400" text-anchor="middle" fill="#000000">a₆</text>
+<polyline points="280,223 280,231 687,231 687,223" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"  />
+<text x="483.5" y="259.32" font-family="Pretendard, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#000000">Training sequence</text>
+<text x="769.0" y="259.48" font-family="Pretendard, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#000000">Valid.</text>
+<text x="883.0" y="259.48" font-family="Pretendard, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#000000">Test</text>
+<text x="88" y="372.52" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="start" fill="#000000">Input xₜ</text>
+<text x="88" y="595.52" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="start" fill="#000000">State hₜ</text>
+<text x="88" y="733.52" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="start" fill="#000000">Target yₜ</text>
+<rect x="280" y="338" width="68" height="49" rx="0" fill="#FFFFFF" stroke="#999999" stroke-width="1.65"/>
+<text x="314.0" y="368.79999999999995" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#888888">0</text>
+<polyline points="314,390 314,447" fill="none" stroke="#BBBBBB" stroke-width="1.55" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="393" y="338" width="68" height="49" rx="0" fill="#FFFFFF" stroke="#999999" stroke-width="1.65"/>
+<text x="427.0" y="368.79999999999995" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#888888">0</text>
+<polyline points="427,390 427,447" fill="none" stroke="#BBBBBB" stroke-width="1.55" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="506" y="338" width="68" height="49" rx="0" fill="#FFFFFF" stroke="#999999" stroke-width="1.65"/>
+<text x="540.0" y="368.79999999999995" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#888888">0</text>
+<polyline points="540,390 540,447" fill="none" stroke="#BBBBBB" stroke-width="1.55" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="619" y="338" width="68" height="49" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="653.0" y="368.79999999999995" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#000000">a₁</text>
+<polyline points="653,390 653,447" fill="none" stroke="#000000" stroke-width="1.55" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="732" y="338" width="68" height="49" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="766.0" y="368.79999999999995" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#000000">a₂</text>
+<polyline points="766,390 766,447" fill="none" stroke="#000000" stroke-width="1.55" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="845" y="338" width="68" height="49" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="879.0" y="368.79999999999995" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#000000">a₃</text>
+<polyline points="879,390 879,447" fill="none" stroke="#000000" stroke-width="1.55" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="262" y="451" width="685" height="66" rx="18" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="604.5" y="490.75" font-family="Pretendard, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#000000">SASRec (causal)</text>
+<polyline points="314,520 314,557" fill="none" stroke="#BBBBBB" stroke-width="1.55" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="280" y="561" width="68" height="49" rx="0" fill="#FFFFFF" stroke="#999999" stroke-width="1.65"/>
+<text x="314.0" y="591.8" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#888888">0</text>
+<text x="314.0" y="662.64" font-family="Pretendard, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#666666">no loss</text>
+<rect x="280" y="699" width="68" height="49" rx="0" fill="#FFFFFF" stroke="#999999" stroke-width="1.65"/>
+<text x="314.0" y="729.8" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#888888">0</text>
+<polyline points="427,520 427,557" fill="none" stroke="#BBBBBB" stroke-width="1.55" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="393" y="561" width="68" height="49" rx="0" fill="#FFFFFF" stroke="#999999" stroke-width="1.65"/>
+<text x="427.0" y="591.8" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#888888">0</text>
+<text x="427.0" y="662.64" font-family="Pretendard, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#666666">no loss</text>
+<rect x="393" y="699" width="68" height="49" rx="0" fill="#FFFFFF" stroke="#999999" stroke-width="1.65"/>
+<text x="427.0" y="729.8" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#888888">0</text>
+<polyline points="540,520 540,557" fill="none" stroke="#BBBBBB" stroke-width="1.55" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="506" y="561" width="68" height="49" rx="0" fill="#FFFFFF" stroke="#999999" stroke-width="1.65"/>
+<text x="540.0" y="591.8" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#888888">0</text>
+<text x="540.0" y="662.64" font-family="Pretendard, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#666666">no loss</text>
+<rect x="506" y="699" width="68" height="49" rx="0" fill="#FFFFFF" stroke="#999999" stroke-width="1.65"/>
+<text x="540.0" y="729.8" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#888888">0</text>
+<polyline points="653,520 653,557" fill="none" stroke="#000000" stroke-width="1.55" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="619" y="561" width="68" height="49" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.65"/>
+<text x="653.0" y="591.8" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#000000">h₁</text>
+<polyline points="653,613 653,694" fill="none" stroke="#000000" stroke-width="1.65" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="619" y="699" width="68" height="49" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="653.0" y="729.8" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#000000">a₂</text>
+<polyline points="766,520 766,557" fill="none" stroke="#000000" stroke-width="1.55" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="732" y="561" width="68" height="49" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.65"/>
+<text x="766.0" y="591.8" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#000000">h₂</text>
+<polyline points="766,613 766,694" fill="none" stroke="#000000" stroke-width="1.65" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="732" y="699" width="68" height="49" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="766.0" y="729.8" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#000000">a₃</text>
+<polyline points="879,520 879,557" fill="none" stroke="#000000" stroke-width="1.55" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="845" y="561" width="68" height="49" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.65"/>
+<text x="879.0" y="591.8" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#000000">h₃</text>
+<polyline points="879,613 879,694" fill="none" stroke="#000000" stroke-width="1.65" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="845" y="699" width="68" height="49" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="879.0" y="729.8" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#000000">a₄</text>
+<text x="546.5" y="807.84" font-family="Pretendard, sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="#000000">(a) One-step-shifted supervision at every valid position</text>
+<text x="1289.5" y="190.52" font-family="Pretendard, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#000000">Sampled next-item objective</text>
+<text x="1317.0" y="257.04" font-family="Pretendard, sans-serif" font-size="31" font-weight="400" text-anchor="middle" fill="#000000">h₃</text>
+<rect x="1222" y="277" width="24" height="47" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.4"/>
+<rect x="1246" y="277" width="24" height="47" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.4"/>
+<rect x="1270" y="277" width="24" height="47" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.4"/>
+<rect x="1294" y="277" width="24" height="47" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.4"/>
+<rect x="1318" y="277" width="24" height="47" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.4"/>
+<rect x="1342" y="277" width="24" height="47" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.4"/>
+<rect x="1366" y="277" width="24" height="47" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.4"/>
+<rect x="1390" y="277" width="24" height="47" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.4"/>
+<polyline points="1318,328 1318,362 1164,362 1164,404" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<polyline points="1318,362 1412,362 1412,404" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="1060" y="408" width="207" height="96" rx="0" fill="#C1DBB3" stroke="#000000" stroke-width="1.65"/>
+<text x="1163.5" y="445.08" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#000000">Positive: a₄</text>
+<text x="1163.5" y="479.52" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#000000">h₃ · e(a₄)</text>
+<rect x="1290" y="408" width="243" height="96" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="1411.5" y="445.08" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#000000">64 negatives</text>
+<text x="1411.5" y="479.52" font-family="Pretendard, sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="#000000">h₃ · e(nⱼ)</text>
+<polyline points="1164,507 1164,547 1297,547 1297,580" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<polyline points="1412,507 1412,547 1297,547" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"  />
+<rect x="1083" y="584" width="428" height="62" rx="15" fill="#97D2FB" stroke="#000000" stroke-width="1.65"/>
+<text x="1297.0" y="621.525" font-family="Pretendard, sans-serif" font-size="29" font-weight="400" text-anchor="middle" fill="#000000">Softmax + cross-entropy</text>
+<text x="1298.0" y="711.88" font-family="Pretendard, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#000000">ℓ = −log p(a₄ | a₁:a₃)</text>
+<text x="1292.5" y="763.36" font-family="Pretendard, sans-serif" font-size="29" font-weight="400" text-anchor="middle" fill="#000000">L = mean_valid(ℓ) + λ R(E)</text>
+<text x="1291.5" y="808.16" font-family="Pretendard, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#000000">(b) One positive and 64 sampled negatives</text>
+<text x="65" y="840.8" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#555555">Negatives exclude the user&#x27;s full training history. PAD positions have no loss. R(E) is item L2; λ = 10⁻⁶.</text>
+</svg>

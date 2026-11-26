@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<text x="64" y="85.64" font-family="Pretendard, sans-serif" font-size="46" font-weight="700" text-anchor="start" fill="#000000">User Sequences and Data Preparation</text>
+<text x="1554" y="862.6" font-family="Pretendard, sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#555555">3</text>
+<polyline points="235,170 1115,170" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<text x="1135" y="174.16" font-family="Pretendard, sans-serif" font-size="24" font-weight="400" text-anchor="start" fill="#000000">time</text>
+<ellipse cx="129.0" cy="217.0" rx="14.0" ry="14.0" fill="#000000" stroke="none" stroke-width="1.65"/>
+<ellipse cx="129.0" cy="253.5" rx="29.0" ry="17.5" fill="#000000" stroke="none" stroke-width="1.65"/>
+<rect x="100" y="253" width="58" height="18" rx="0" fill="#000000" stroke="none" stroke-width="1.65"/>
+<text x="129.0" y="296.32" font-family="Pretendard, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#000000">User A</text>
+<polyline points="217,235 728,235" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="236" y="213" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="265.0" y="241.57500000000002" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">a₁</text>
+<rect x="316" y="213" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="345.0" y="241.57500000000002" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">a₂</text>
+<rect x="396" y="213" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="425.0" y="241.57500000000002" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">a₃</text>
+<rect x="476" y="213" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="505.0" y="241.57500000000002" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">a₄</text>
+<rect x="556" y="213" width="58" height="45" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.65"/>
+<text x="585.0" y="241.57500000000002" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">a₅</text>
+<rect x="636" y="213" width="58" height="45" rx="0" fill="#97D2FB" stroke="#000000" stroke-width="1.65"/>
+<text x="665.0" y="241.57500000000002" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">a₆</text>
+<ellipse cx="129.0" cy="310.0" rx="14.0" ry="14.0" fill="#000000" stroke="none" stroke-width="1.65"/>
+<ellipse cx="129.0" cy="346.5" rx="29.0" ry="17.5" fill="#000000" stroke="none" stroke-width="1.65"/>
+<rect x="100" y="346" width="58" height="18" rx="0" fill="#000000" stroke="none" stroke-width="1.65"/>
+<text x="129.0" y="389.32" font-family="Pretendard, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#000000">User B</text>
+<polyline points="217,328 888,328" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="236" y="306" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="265.0" y="334.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">b₁</text>
+<rect x="316" y="306" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="345.0" y="334.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">b₂</text>
+<rect x="396" y="306" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="425.0" y="334.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">b₃</text>
+<rect x="476" y="306" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="505.0" y="334.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">b₄</text>
+<rect x="556" y="306" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="585.0" y="334.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">b₅</text>
+<rect x="636" y="306" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="665.0" y="334.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">b₆</text>
+<rect x="716" y="306" width="58" height="45" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.65"/>
+<text x="745.0" y="334.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">b₇</text>
+<rect x="796" y="306" width="58" height="45" rx="0" fill="#97D2FB" stroke="#000000" stroke-width="1.65"/>
+<text x="825.0" y="334.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">b₈</text>
+<ellipse cx="129.0" cy="403.0" rx="14.0" ry="14.0" fill="#000000" stroke="none" stroke-width="1.65"/>
+<ellipse cx="129.0" cy="439.5" rx="29.0" ry="17.5" fill="#000000" stroke="none" stroke-width="1.65"/>
+<rect x="100" y="439" width="58" height="18" rx="0" fill="#000000" stroke="none" stroke-width="1.65"/>
+<text x="129.0" y="482.32" font-family="Pretendard, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#000000">User C</text>
+<polyline points="217,421 1048,421" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="236" y="399" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="265.0" y="427.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₁</text>
+<rect x="316" y="399" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="345.0" y="427.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₂</text>
+<rect x="396" y="399" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="425.0" y="427.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₃</text>
+<rect x="476" y="399" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="505.0" y="427.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₄</text>
+<rect x="556" y="399" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="585.0" y="427.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₅</text>
+<rect x="636" y="399" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="665.0" y="427.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₆</text>
+<rect x="716" y="399" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="745.0" y="427.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₇</text>
+<rect x="796" y="399" width="58" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="825.0" y="427.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₈</text>
+<rect x="876" y="399" width="58" height="45" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.65"/>
+<text x="905.0" y="427.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₉</text>
+<rect x="956" y="399" width="58" height="45" rx="0" fill="#97D2FB" stroke="#000000" stroke-width="1.65"/>
+<text x="985.0" y="427.575" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₁₀</text>
+<rect x="1231" y="236" width="26" height="26" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="1272" y="254.32" font-family="Pretendard, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#000000">Training interactions</text>
+<rect x="1231" y="304" width="26" height="26" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.65"/>
+<text x="1272" y="322.32" font-family="Pretendard, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#000000">Validation: second-last</text>
+<rect x="1231" y="372" width="26" height="26" rx="0" fill="#97D2FB" stroke="#000000" stroke-width="1.65"/>
+<text x="1272" y="390.32" font-family="Pretendard, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#000000">Test: last</text>
+<text x="674.5" y="512.84" font-family="Pretendard, sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="#000000">(a) Chronological split for each user</text>
+<polyline points="64,541 1535,541" fill="none" stroke="#BBBBBB" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="8 6" />
+<polyline points="1020,564 1020,813" fill="none" stroke="#BBBBBB" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="8 6" />
+<text x="610.0" y="586.84" font-family="Pretendard, sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="#000000">Validation input: keep the last L = 6 items</text>
+<text x="88" y="654.84" font-family="Pretendard, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#000000">User A</text>
+<rect x="243" y="624" width="61" height="45" rx="0" fill="#FFFFFF" stroke="#999999" stroke-width="1.65"/>
+<text x="273.5" y="652.5749999999999" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#888888">0</text>
+<rect x="325" y="624" width="61" height="45" rx="0" fill="#FFFFFF" stroke="#999999" stroke-width="1.65"/>
+<text x="355.5" y="652.5749999999999" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#888888">0</text>
+<rect x="407" y="624" width="61" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="437.5" y="652.5749999999999" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">a₁</text>
+<rect x="489" y="624" width="61" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="519.5" y="652.5749999999999" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">a₂</text>
+<rect x="571" y="624" width="61" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="601.5" y="652.5749999999999" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">a₃</text>
+<rect x="653" y="624" width="61" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="683.5" y="652.5749999999999" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">a₄</text>
+<polyline points="740,646 835,646" fill="none" stroke="#000000" stroke-width="1.7" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="858" y="624" width="61" height="45" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.65"/>
+<text x="888.5" y="652.5749999999999" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">a₅</text>
+<text x="88" y="749.84" font-family="Pretendard, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#000000">User C</text>
+<rect x="243" y="719" width="61" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="273.5" y="747.5749999999999" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₃</text>
+<rect x="325" y="719" width="61" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="355.5" y="747.5749999999999" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₄</text>
+<rect x="407" y="719" width="61" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="437.5" y="747.5749999999999" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₅</text>
+<rect x="489" y="719" width="61" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="519.5" y="747.5749999999999" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₆</text>
+<rect x="571" y="719" width="61" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="601.5" y="747.5749999999999" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₇</text>
+<rect x="653" y="719" width="61" height="45" rx="0" fill="#E8E8E8" stroke="#000000" stroke-width="1.65"/>
+<text x="683.5" y="747.5749999999999" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₈</text>
+<polyline points="740,741 835,741" fill="none" stroke="#000000" stroke-width="1.7" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="858" y="719" width="61" height="45" rx="0" fill="#ECCBD9" stroke="#000000" stroke-width="1.65"/>
+<text x="888.5" y="747.5749999999999" font-family="Pretendard, sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#000000">c₉</text>
+<text x="87" y="780.8" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#666666">c₁, c₂ truncated</text>
+<text x="602.0" y="810.0" font-family="Pretendard, sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#000000">(b) Left-padding and truncation; 0 denotes PAD</text>
+<text x="1053" y="591.68" font-family="Pretendard, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#000000">Prediction history (User A)</text>
+<text x="1053" y="640.32" font-family="Pretendard, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#000000">Validation</text>
+<text x="1053" y="679.36" font-family="Pretendard, sans-serif" font-size="29" font-weight="400" text-anchor="start" fill="#000000">[a₁, a₂, a₃, a₄] → a₅</text>
+<text x="1053" y="734.32" font-family="Pretendard, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#000000">Test</text>
+<text x="1053" y="773.36" font-family="Pretendard, sans-serif" font-size="29" font-weight="400" text-anchor="start" fill="#000000">[a₁, a₂, a₃, a₄, a₅] → a₆</text>
+<text x="65" y="840.8" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#555555">Illustrative L = 6; actual maximum length is 50. Split interactions first; truncate and pad each input afterward.</text>
+</svg>
